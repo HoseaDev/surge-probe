@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "surge-probe"
+dynamic = ["version"]
+description = "A bodyless HTTP endpoint for Surge (and other proxy clients) latency tests."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["surge", "proxy", "wireguard", "latency", "health-check"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Networking :: Monitoring",
+]
+
+[project.urls]
+Homepage = "https://github.com/HoseaDev/surge-probe"
+Issues = "https://github.com/HoseaDev/surge-probe/issues"
+
+[project.scripts]
+surge-probe = "surge_probe.server:main"
+
+[tool.hatch.version]
+path = "src/surge_probe/__init__.py"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "A", "SIM"]

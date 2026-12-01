@@ -1,0 +1,20 @@
+services:
+  surge-probe:
+    image: ghcr.io/hoseadev/surge-probe:latest
+    build: .
+    container_name: surge-probe
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-8080}:8080"
+    environment:
+      PROBE_ACCESS_LOG: ${PROBE_ACCESS_LOG:-false}
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 1m
+        max-file: "3"
